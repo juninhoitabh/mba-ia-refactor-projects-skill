@@ -1,0 +1,1421 @@
+{
+ "index": {
+  "request": "GET /",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Task Manager API",
+   "version": "1.0"
+  }
+ },
+ "health": {
+  "request": "GET /health",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "status": "ok",
+   "timestamp": "<timestamp.us>"
+  }
+ },
+ "tasks: list": {
+  "request": "GET /tasks",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": "<timestamp.us>",
+    "id": 1,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Implementar autenticação JWT",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 2,
+    "category_name": "Frontend",
+    "created_at": "<timestamp.us>",
+    "description": "Tela de login responsiva",
+    "due_date": "<timestamp.us>",
+    "id": 2,
+    "overdue": false,
+    "priority": 2,
+    "status": "in_progress",
+    "tags": [],
+    "title": "Criar tela de login",
+    "updated_at": "<timestamp.us>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<timestamp.us>",
+    "description": "Pipeline com GitHub Actions",
+    "due_date": null,
+    "id": 3,
+    "overdue": false,
+    "priority": 2,
+    "status": "done",
+    "tags": [
+     "devops",
+     "ci",
+     "github"
+    ],
+    "title": "Configurar CI/CD",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 4,
+    "category_name": "Bug",
+    "created_at": "<timestamp.us>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<timestamp.us>",
+    "id": 4,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Endpoints retornam todos os registros",
+    "due_date": "<timestamp.us>",
+    "id": 5,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [],
+    "title": "Adicionar paginação na API",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Cobertura mínima de 80%",
+    "due_date": null,
+    "id": 6,
+    "overdue": false,
+    "priority": 2,
+    "status": "pending",
+    "tags": [],
+    "title": "Escrever testes unitários",
+    "updated_at": "<timestamp.us>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Gerar documentação automática",
+    "due_date": null,
+    "id": 7,
+    "overdue": false,
+    "priority": 4,
+    "status": "cancelled",
+    "tags": [],
+    "title": "Documentar API com Swagger",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Melhorar organização dos models",
+    "due_date": null,
+    "id": 8,
+    "overdue": false,
+    "priority": 3,
+    "status": "in_progress",
+    "tags": [
+     "refactor",
+     "tech-debt"
+    ],
+    "title": "Refatorar models",
+    "updated_at": "<timestamp.us>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<timestamp.us>",
+    "description": "Prometheus + Grafana",
+    "due_date": "<timestamp.us>",
+    "id": 9,
+    "overdue": false,
+    "priority": 4,
+    "status": "pending",
+    "tags": [],
+    "title": "Configurar monitoramento",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<timestamp.us>",
+    "description": "Usar marshmallow ou pydantic",
+    "due_date": null,
+    "id": 10,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [
+     "improvement",
+     "validation"
+    ],
+    "title": "Melhorar validações de input",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   }
+  ]
+ },
+ "tasks: get overdue": {
+  "request": "GET /tasks/1",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": 1,
+   "created_at": "<timestamp.us>",
+   "description": "Adicionar autenticação real com JWT",
+   "due_date": "<timestamp.us>",
+   "id": 1,
+   "overdue": true,
+   "priority": 1,
+   "status": "pending",
+   "tags": [],
+   "title": "Implementar autenticação JWT",
+   "updated_at": "<timestamp.us>",
+   "user_id": 1
+  }
+ },
+ "tasks: get with tags": {
+  "request": "GET /tasks/3",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": 3,
+   "created_at": "<timestamp.us>",
+   "description": "Pipeline com GitHub Actions",
+   "due_date": null,
+   "id": 3,
+   "overdue": false,
+   "priority": 2,
+   "status": "done",
+   "tags": [
+    "devops",
+    "ci",
+    "github"
+   ],
+   "title": "Configurar CI/CD",
+   "updated_at": "<timestamp.us>",
+   "user_id": 3
+  }
+ },
+ "tasks: get missing": {
+  "request": "GET /tasks/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ "tasks: search": {
+  "request": "GET /tasks/search?q=login",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "category_id": 2,
+    "created_at": "<timestamp.us>",
+    "description": "Tela de login responsiva",
+    "due_date": "<timestamp.us>",
+    "id": 2,
+    "priority": 2,
+    "status": "in_progress",
+    "tags": [],
+    "title": "Criar tela de login",
+    "updated_at": "<timestamp.us>",
+    "user_id": 2
+   }
+  ]
+ },
+ "tasks: search filters": {
+  "request": "GET /tasks/search?status=pending&priority=1&user_id=1",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "category_id": 1,
+    "created_at": "<timestamp.us>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": "<timestamp.us>",
+    "id": 1,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Implementar autenticação JWT",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1
+   },
+   {
+    "category_id": 4,
+    "created_at": "<timestamp.us>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<timestamp.us>",
+    "id": 4,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1
+   }
+  ]
+ },
+ "tasks: search invalid priority": {
+  "request": "GET /tasks/search?priority=abc",
+  "status": 500,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n"
+ },
+ "tasks: stats": {
+  "request": "GET /tasks/stats",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "cancelled": 1,
+   "completion_rate": 10.0,
+   "done": 1,
+   "in_progress": 2,
+   "overdue": 2,
+   "pending": 6,
+   "total": 10
+  }
+ },
+ "tasks: create": {
+  "request": "POST /tasks",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "category_id": 1,
+   "created_at": "<timestamp.us>",
+   "description": "d",
+   "due_date": "<timestamp>",
+   "id": 11,
+   "priority": 2,
+   "status": "pending",
+   "tags": [
+    "a",
+    "b"
+   ],
+   "title": "Nova task",
+   "updated_at": "<timestamp.us>",
+   "user_id": 2
+  }
+ },
+ "tasks: create defaults": {
+  "request": "POST /tasks",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "category_id": null,
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "due_date": null,
+   "id": 12,
+   "priority": 3,
+   "status": "pending",
+   "tags": [],
+   "title": "Minima",
+   "updated_at": "<timestamp.us>",
+   "user_id": null
+  }
+ },
+ "tasks: create text tags": {
+  "request": "POST /tasks",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "category_id": null,
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "due_date": null,
+   "id": 13,
+   "priority": 3,
+   "status": "pending",
+   "tags": [
+    "x",
+    "y"
+   ],
+   "title": "Tags texto",
+   "updated_at": "<timestamp.us>",
+   "user_id": null
+  }
+ },
+ "tasks: create title with spaces": {
+  "request": "POST /tasks",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "category_id": null,
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "due_date": null,
+   "id": 14,
+   "priority": 3,
+   "status": "pending",
+   "tags": [],
+   "title": "  oi  ",
+   "updated_at": "<timestamp.us>",
+   "user_id": null
+  }
+ },
+ "tasks: create empty body": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Dados inválidos"
+  }
+ },
+ "tasks: create no body": {
+  "request": "POST /tasks",
+  "status": 415,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n"
+ },
+ "tasks: create malformed json": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+ },
+ "tasks: create short title": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Título muito curto"
+  }
+ },
+ "tasks: create long title": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Título muito longo"
+  }
+ },
+ "tasks: create bad status": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Status inválido"
+  }
+ },
+ "tasks: create bad priority": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Prioridade deve ser entre 1 e 5"
+  }
+ },
+ "tasks: create text priority": {
+  "request": "POST /tasks",
+  "status": 500,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n"
+ },
+ "tasks: create unknown user": {
+  "request": "POST /tasks",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "tasks: create unknown category": {
+  "request": "POST /tasks",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ "tasks: create bad date": {
+  "request": "POST /tasks",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Formato de data inválido. Use YYYY-MM-DD"
+  }
+ },
+ "tasks: update": {
+  "request": "PUT /tasks/2",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": 2,
+   "created_at": "<timestamp.us>",
+   "description": "Tela de login responsiva",
+   "due_date": "<timestamp.us>",
+   "id": 2,
+   "priority": 5,
+   "status": "done",
+   "tags": [
+    "z"
+   ],
+   "title": "Tela nova",
+   "updated_at": "<timestamp.us>",
+   "user_id": 2
+  }
+ },
+ "tasks: update clears fields": {
+  "request": "PUT /tasks/1",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": null,
+   "created_at": "<timestamp.us>",
+   "description": "Adicionar autenticação real com JWT",
+   "due_date": null,
+   "id": 1,
+   "priority": 1,
+   "status": "pending",
+   "tags": [],
+   "title": "Implementar autenticação JWT",
+   "updated_at": "<timestamp.us>",
+   "user_id": null
+  }
+ },
+ "tasks: update bad date": {
+  "request": "PUT /tasks/2",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Formato de data inválido"
+  }
+ },
+ "tasks: update bad status": {
+  "request": "PUT /tasks/2",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Status inválido"
+  }
+ },
+ "tasks: get after rejected update": {
+  "request": "GET /tasks/2",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": 2,
+   "created_at": "<timestamp.us>",
+   "description": "Tela de login responsiva",
+   "due_date": "<timestamp.us>",
+   "id": 2,
+   "overdue": false,
+   "priority": 5,
+   "status": "done",
+   "tags": [
+    "z"
+   ],
+   "title": "Tela nova",
+   "updated_at": "<timestamp.us>",
+   "user_id": 2
+  }
+ },
+ "tasks: update empty body": {
+  "request": "PUT /tasks/2",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Dados inválidos"
+  }
+ },
+ "tasks: update missing": {
+  "request": "PUT /tasks/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ "tasks: delete": {
+  "request": "DELETE /tasks/10",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Task deletada com sucesso"
+  }
+ },
+ "tasks: delete missing": {
+  "request": "DELETE /tasks/10",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ "users: list": {
+  "request": "GET /users",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "active": true,
+    "created_at": "<timestamp.us>",
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva",
+    "role": "admin",
+    "task_count": 2
+   },
+   {
+    "active": true,
+    "created_at": "<timestamp.us>",
+    "email": "maria@email.com",
+    "id": 2,
+    "name": "Maria Santos",
+    "role": "user",
+    "task_count": 4
+   },
+   {
+    "active": true,
+    "created_at": "<timestamp.us>",
+    "email": "pedro@email.com",
+    "id": 3,
+    "name": "Pedro Oliveira",
+    "role": "manager",
+    "task_count": 3
+   }
+  ]
+ },
+ "users: get": {
+  "request": "GET /users/1",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "active": true,
+   "created_at": "<timestamp.us>",
+   "email": "joao@email.com",
+   "id": 1,
+   "name": "João Silva",
+   "password": "<redacted str>",
+   "role": "admin",
+   "tasks": [
+    {
+     "category_id": 4,
+     "created_at": "<timestamp.us>",
+     "description": "Filtro não funciona com caracteres especiais",
+     "due_date": "<timestamp.us>",
+     "id": 4,
+     "priority": 1,
+     "status": "pending",
+     "tags": [],
+     "title": "Corrigir bug no filtro de busca",
+     "updated_at": "<timestamp.us>",
+     "user_id": 1
+    },
+    {
+     "category_id": 1,
+     "created_at": "<timestamp.us>",
+     "description": "Endpoints retornam todos os registros",
+     "due_date": "<timestamp.us>",
+     "id": 5,
+     "priority": 3,
+     "status": "pending",
+     "tags": [],
+     "title": "Adicionar paginação na API",
+     "updated_at": "<timestamp.us>",
+     "user_id": 1
+    }
+   ]
+  }
+ },
+ "users: get missing": {
+  "request": "GET /users/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "users: tasks": {
+  "request": "GET /users/2/tasks",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "created_at": "<timestamp.us>",
+    "description": "Tela de login responsiva",
+    "due_date": "<timestamp.us>",
+    "id": 2,
+    "overdue": false,
+    "priority": 5,
+    "status": "done",
+    "title": "Tela nova"
+   },
+   {
+    "created_at": "<timestamp.us>",
+    "description": "Cobertura mínima de 80%",
+    "due_date": null,
+    "id": 6,
+    "overdue": false,
+    "priority": 2,
+    "status": "pending",
+    "title": "Escrever testes unitários"
+   },
+   {
+    "created_at": "<timestamp.us>",
+    "description": "Melhorar organização dos models",
+    "due_date": null,
+    "id": 8,
+    "overdue": false,
+    "priority": 3,
+    "status": "in_progress",
+    "title": "Refatorar models"
+   },
+   {
+    "created_at": "<timestamp.us>",
+    "description": "d",
+    "due_date": "<timestamp>",
+    "id": 11,
+    "overdue": true,
+    "priority": 2,
+    "status": "pending",
+    "title": "Nova task"
+   }
+  ]
+ },
+ "users: tasks of missing user": {
+  "request": "GET /users/999/tasks",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "users: create": {
+  "request": "POST /users",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "active": true,
+   "created_at": "<timestamp.us>",
+   "email": "ana@email.com",
+   "id": 4,
+   "name": "Ana Lima",
+   "password": "<redacted str>",
+   "role": "user"
+  }
+ },
+ "users: create duplicate": {
+  "request": "POST /users",
+  "status": 409,
+  "type": "application/json",
+  "body": {
+   "error": "Email já cadastrado"
+  }
+ },
+ "users: create bad email": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Email inválido"
+  }
+ },
+ "users: create short password": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Senha deve ter no mínimo 4 caracteres"
+  }
+ },
+ "users: create bad role": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Role inválido"
+  }
+ },
+ "users: create missing name": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Nome é obrigatório"
+  }
+ },
+ "users: create missing email": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Email é obrigatório"
+  }
+ },
+ "users: create missing password": {
+  "request": "POST /users",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Senha é obrigatória"
+  }
+ },
+ "users: update": {
+  "request": "PUT /users/4",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "active": true,
+   "created_at": "<timestamp.us>",
+   "email": "ana@email.com",
+   "id": 4,
+   "name": "Ana Maria",
+   "password": "<redacted str>",
+   "role": "manager"
+  }
+ },
+ "users: update taken email": {
+  "request": "PUT /users/4",
+  "status": 409,
+  "type": "application/json",
+  "body": {
+   "error": "Email já cadastrado"
+  }
+ },
+ "users: update short password": {
+  "request": "PUT /users/4",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Senha muito curta"
+  }
+ },
+ "users: update missing": {
+  "request": "PUT /users/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "login: seeded user": {
+  "request": "POST /login",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Login realizado com sucesso",
+   "token": "fake-jwt-token-1",
+   "user": {
+    "active": true,
+    "created_at": "<timestamp.us>",
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva",
+    "password": "<redacted str>",
+    "role": "admin"
+   }
+  }
+ },
+ "login: updated password": {
+  "request": "POST /login",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Login realizado com sucesso",
+   "token": "fake-jwt-token-4",
+   "user": {
+    "active": true,
+    "created_at": "<timestamp.us>",
+    "email": "ana@email.com",
+    "id": 4,
+    "name": "Ana Maria",
+    "password": "<redacted str>",
+    "role": "manager"
+   }
+  }
+ },
+ "login: wrong password": {
+  "request": "POST /login",
+  "status": 401,
+  "type": "application/json",
+  "body": {
+   "error": "Credenciais inválidas"
+  }
+ },
+ "login: unknown user": {
+  "request": "POST /login",
+  "status": 401,
+  "type": "application/json",
+  "body": {
+   "error": "Credenciais inválidas"
+  }
+ },
+ "login: missing field": {
+  "request": "POST /login",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Email e senha são obrigatórios"
+  }
+ },
+ "users: deactivate": {
+  "request": "PUT /users/4",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "active": false,
+   "created_at": "<timestamp.us>",
+   "email": "ana@email.com",
+   "id": 4,
+   "name": "Ana Maria",
+   "password": "<redacted str>",
+   "role": "manager"
+  }
+ },
+ "login: inactive user": {
+  "request": "POST /login",
+  "status": 403,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário inativo"
+  }
+ },
+ "reports: summary": {
+  "request": "GET /reports/summary",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "generated_at": "<timestamp.us>",
+   "overdue": {
+    "count": 2,
+    "tasks": [
+     {
+      "days_overdue": 1,
+      "due_date": "<timestamp.us>",
+      "id": 4,
+      "title": "Corrigir bug no filtro de busca"
+     },
+     {
+      "days_overdue": 2525,
+      "due_date": "<timestamp>",
+      "id": 11,
+      "title": "Nova task"
+     }
+    ]
+   },
+   "overview": {
+    "total_categories": 4,
+    "total_tasks": 13,
+    "total_users": 4
+   },
+   "recent_activity": {
+    "tasks_completed_last_7_days": 2,
+    "tasks_created_last_7_days": 13
+   },
+   "tasks_by_priority": {
+    "critical": 2,
+    "high": 3,
+    "low": 2,
+    "medium": 5,
+    "minimal": 1
+   },
+   "tasks_by_status": {
+    "cancelled": 1,
+    "done": 2,
+    "in_progress": 1,
+    "pending": 9
+   },
+   "user_productivity": [
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0.0,
+     "total_tasks": 2,
+     "user_id": 1,
+     "user_name": "João Silva"
+    },
+    {
+     "completed_tasks": 1,
+     "completion_rate": 25.0,
+     "total_tasks": 4,
+     "user_id": 2,
+     "user_name": "Maria Santos"
+    },
+    {
+     "completed_tasks": 1,
+     "completion_rate": 33.33,
+     "total_tasks": 3,
+     "user_id": 3,
+     "user_name": "Pedro Oliveira"
+    },
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0,
+     "total_tasks": 0,
+     "user_id": 4,
+     "user_name": "Ana Maria"
+    }
+   ]
+  }
+ },
+ "reports: user": {
+  "request": "GET /reports/user/1",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "statistics": {
+    "cancelled": 0,
+    "completion_rate": 0.0,
+    "done": 0,
+    "high_priority": 1,
+    "in_progress": 0,
+    "overdue": 1,
+    "pending": 2,
+    "total_tasks": 2
+   },
+   "user": {
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva"
+   }
+  }
+ },
+ "reports: missing user": {
+  "request": "GET /reports/user/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "categories: list": {
+  "request": "GET /categories",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "color": "#3498db",
+    "created_at": "<timestamp.us>",
+    "description": "Tarefas de backend",
+    "id": 1,
+    "name": "Backend",
+    "task_count": 5
+   },
+   {
+    "color": "#2ecc71",
+    "created_at": "<timestamp.us>",
+    "description": "Tarefas de frontend",
+    "id": 2,
+    "name": "Frontend",
+    "task_count": 1
+   },
+   {
+    "color": "#e74c3c",
+    "created_at": "<timestamp.us>",
+    "description": "Tarefas de infraestrutura",
+    "id": 3,
+    "name": "DevOps",
+    "task_count": 2
+   },
+   {
+    "color": "#e67e22",
+    "created_at": "<timestamp.us>",
+    "description": "Correção de bugs",
+    "id": 4,
+    "name": "Bug",
+    "task_count": 1
+   }
+  ]
+ },
+ "categories: create": {
+  "request": "POST /categories",
+  "status": 201,
+  "type": "application/json",
+  "body": {
+   "color": "#000000",
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "id": 5,
+   "name": "Docs"
+  }
+ },
+ "categories: create missing name": {
+  "request": "POST /categories",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Nome é obrigatório"
+  }
+ },
+ "categories: create empty body": {
+  "request": "POST /categories",
+  "status": 400,
+  "type": "application/json",
+  "body": {
+   "error": "Dados inválidos"
+  }
+ },
+ "categories: update": {
+  "request": "PUT /categories/5",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "color": "#ffffff",
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "id": 5,
+   "name": "Documentos"
+  }
+ },
+ "categories: update empty body": {
+  "request": "PUT /categories/5",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "color": "#ffffff",
+   "created_at": "<timestamp.us>",
+   "description": "",
+   "id": 5,
+   "name": "Documentos"
+  }
+ },
+ "categories: update no body": {
+  "request": "PUT /categories/5",
+  "status": 415,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n"
+ },
+ "categories: update missing": {
+  "request": "PUT /categories/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ "categories: delete unused": {
+  "request": "DELETE /categories/5",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Categoria deletada"
+  }
+ },
+ "categories: delete used": {
+  "request": "DELETE /categories/1",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Categoria deletada"
+  }
+ },
+ "categories: delete missing": {
+  "request": "DELETE /categories/999",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ "tasks: after deleting their category": {
+  "request": "GET /tasks/5",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "category_id": null,
+   "created_at": "<timestamp.us>",
+   "description": "Endpoints retornam todos os registros",
+   "due_date": "<timestamp.us>",
+   "id": 5,
+   "overdue": false,
+   "priority": 3,
+   "status": "pending",
+   "tags": [],
+   "title": "Adicionar paginação na API",
+   "updated_at": "<timestamp.us>",
+   "user_id": 1
+  }
+ },
+ "users: delete with tasks": {
+  "request": "DELETE /users/2",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "message": "Usuário deletado com sucesso"
+  }
+ },
+ "users: delete missing": {
+  "request": "DELETE /users/2",
+  "status": 404,
+  "type": "application/json",
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ "tasks: list after changes": {
+  "request": "GET /tasks",
+  "status": 200,
+  "type": "application/json",
+  "body": [
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": null,
+    "id": 1,
+    "overdue": false,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Implementar autenticação JWT",
+    "updated_at": "<timestamp.us>",
+    "user_id": null,
+    "user_name": null
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<timestamp.us>",
+    "description": "Pipeline com GitHub Actions",
+    "due_date": null,
+    "id": 3,
+    "overdue": false,
+    "priority": 2,
+    "status": "done",
+    "tags": [
+     "devops",
+     "ci",
+     "github"
+    ],
+    "title": "Configurar CI/CD",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 4,
+    "category_name": "Bug",
+    "created_at": "<timestamp.us>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<timestamp.us>",
+    "id": 4,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "Endpoints retornam todos os registros",
+    "due_date": "<timestamp.us>",
+    "id": 5,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [],
+    "title": "Adicionar paginação na API",
+    "updated_at": "<timestamp.us>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "Gerar documentação automática",
+    "due_date": null,
+    "id": 7,
+    "overdue": false,
+    "priority": 4,
+    "status": "cancelled",
+    "tags": [],
+    "title": "Documentar API com Swagger",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<timestamp.us>",
+    "description": "Prometheus + Grafana",
+    "due_date": "<timestamp.us>",
+    "id": 9,
+    "overdue": false,
+    "priority": 4,
+    "status": "pending",
+    "tags": [],
+    "title": "Configurar monitoramento",
+    "updated_at": "<timestamp.us>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "",
+    "due_date": null,
+    "id": 12,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [],
+    "title": "Minima",
+    "updated_at": "<timestamp.us>",
+    "user_id": null,
+    "user_name": null
+   },
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "",
+    "due_date": null,
+    "id": 13,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [
+     "x",
+     "y"
+    ],
+    "title": "Tags texto",
+    "updated_at": "<timestamp.us>",
+    "user_id": null,
+    "user_name": null
+   },
+   {
+    "category_id": null,
+    "category_name": null,
+    "created_at": "<timestamp.us>",
+    "description": "",
+    "due_date": null,
+    "id": 14,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [],
+    "title": "  oi  ",
+    "updated_at": "<timestamp.us>",
+    "user_id": null,
+    "user_name": null
+   }
+  ]
+ },
+ "reports: summary after changes": {
+  "request": "GET /reports/summary",
+  "status": 200,
+  "type": "application/json",
+  "body": {
+   "generated_at": "<timestamp.us>",
+   "overdue": {
+    "count": 1,
+    "tasks": [
+     {
+      "days_overdue": 1,
+      "due_date": "<timestamp.us>",
+      "id": 4,
+      "title": "Corrigir bug no filtro de busca"
+     }
+    ]
+   },
+   "overview": {
+    "total_categories": 3,
+    "total_tasks": 9,
+    "total_users": 3
+   },
+   "recent_activity": {
+    "tasks_completed_last_7_days": 1,
+    "tasks_created_last_7_days": 9
+   },
+   "tasks_by_priority": {
+    "critical": 2,
+    "high": 1,
+    "low": 2,
+    "medium": 4,
+    "minimal": 0
+   },
+   "tasks_by_status": {
+    "cancelled": 1,
+    "done": 1,
+    "in_progress": 0,
+    "pending": 7
+   },
+   "user_productivity": [
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0.0,
+     "total_tasks": 2,
+     "user_id": 1,
+     "user_name": "João Silva"
+    },
+    {
+     "completed_tasks": 1,
+     "completion_rate": 33.33,
+     "total_tasks": 3,
+     "user_id": 3,
+     "user_name": "Pedro Oliveira"
+    },
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0,
+     "total_tasks": 0,
+     "user_id": 4,
+     "user_name": "Ana Maria"
+    }
+   ]
+  }
+ },
+ "unknown route": {
+  "request": "GET /nada",
+  "status": 404,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+ },
+ "wrong method": {
+  "request": "PATCH /tasks",
+  "status": 405,
+  "type": "text/html",
+  "body": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n"
+ }
+}

@@ -1,0 +1,46 @@
+$ python3 validation/safety_check.py code-smells-project
+ok   legacy password still works: 200
+ok   legacy password that looks like a hash still works: 200
+ok   stored hash is refused as a password: 401
+ok   no plain text left: []
+ok   /admin/query is closed when no token is configured: 403
+ok   /admin/reset-db is closed when no token is configured: 403
+ok   restart does not convert again: True
+ok   wrong admin token: 403
+ok   /admin/query DELETE: 400
+ok   /admin/query ATTACH: 400
+ok   /admin/query SELECT: 200
+ok   no user removed, no file attached: (5, False)
+ok   large user id is stored exactly: [(9007199254740993,)]
+ok   20 parallel orders, stock 8: (8, 12, 0)
+ok   orders and items saved: (8, 8)
+
+0 failure(s)
+
+$ python3 validation/safety_check.py ecommerce-api-legacy
+ok   numeric card: 200
+ok   card of another type: 400
+ok   malformed URL: (400, 'Bad Request')
+ok   second student in the same course: 200
+ok   20 parallel checkouts: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]
+ok   report ordered by course id, then enrollment id: [('Clean Architecture', 2991, ['Leonan', 'A', 'B']), ('Docker', 9940, ['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A'])]
+ok   card number absent from the log: False
+ok   report read during a checkout that is rolled back: {"status":500,"before":0,"early":"waiting","during":0,"after":0,"users":1,"enrollments":1,"payments":1}
+ok   report read during a checkout that commits: {"status":200,"before":0,"early":"waiting","during":497,"after":497,"users":2,"enrollments":2,"payments":2}
+ok   checkout isolation: 0
+
+0 failure(s)
+
+$ python3 validation/safety_check.py task-manager-api
+ok   legacy MD5 is refused as a password: 401
+ok   legacy password still works: 200
+ok   hash replaced after login: 'scrypt'
+ok   second login: 200
+ok   new hash is refused as a password: 401
+ok   login token is signed with SECRET_KEY: "{'user_id': 1}"
+ok   altered token is refused: 'BadSignature'
+ok   password changed during a legacy login: login, old password, new password: (0, '[401, 401, 200]')
+ok   no traceback in the log: False
+
+0 failure(s)
+

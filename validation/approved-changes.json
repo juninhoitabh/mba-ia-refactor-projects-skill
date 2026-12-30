@@ -1,0 +1,488 @@
+{
+ "code-smells-project": {
+  "health": {
+   "finding": "4",
+   "changes": {
+    ".body.debug": {
+     "before": "true",
+     "after": "false"
+    },
+    ".body.secret_key": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "products: search invalid price": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"could not convert string to float: 'abc'\"",
+     "after": "\"preco_min inválido\""
+    }
+   }
+  },
+  "products: create with quote": {
+   "finding": "1",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "201"
+    },
+    ".body.erro": {
+     "before": "\"near \\\"agua\\\": syntax error\""
+    },
+    ".body.dados.id": {
+     "after": "13"
+    },
+    ".body.mensagem": {
+     "after": "\"Produto criado\""
+    },
+    ".body.sucesso": {
+     "after": "true"
+    }
+   }
+  },
+  "products: create no body": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.\"",
+     "after": "\"Dados inválidos\""
+    }
+   }
+  },
+  "products: create malformed json": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"400 Bad Request: Failed to decode JSON object: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\"",
+     "after": "\"Dados inválidos\""
+    }
+   }
+  },
+  "products: create text price": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"'<' not supported between instances of 'str' and 'int'\"",
+     "after": "\"Preço inválido\""
+    }
+   }
+  },
+  "products: create null description": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"can only concatenate str (not \\\"NoneType\\\") to str\"",
+     "after": "\"descricao deve ser texto\""
+    }
+   }
+  },
+  "products: list after changes": {
+   "finding": "1",
+   "changes": {
+    ".body.dados[11].ativo": {
+     "after": "1"
+    },
+    ".body.dados[11].categoria": {
+     "after": "\"livros\""
+    },
+    ".body.dados[11].criado_em": {
+     "after": "\"<timestamp>\""
+    },
+    ".body.dados[11].descricao": {
+     "after": "\"Livro\""
+    },
+    ".body.dados[11].estoque": {
+     "after": "5"
+    },
+    ".body.dados[11].id": {
+     "after": "13"
+    },
+    ".body.dados[11].nome": {
+     "after": "\"Copo d'agua\""
+    },
+    ".body.dados[11].preco": {
+     "after": "50.0"
+    }
+   }
+  },
+  "users: list": {
+   "finding": "3",
+   "changes": {
+    ".body.dados[0].senha": {
+     "before": "\"<redacted str>\""
+    },
+    ".body.dados[1].senha": {
+     "before": "\"<redacted str>\""
+    },
+    ".body.dados[2].senha": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "users: get": {
+   "finding": "3",
+   "changes": {
+    ".body.dados.senha": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "login: sql injection": {
+   "finding": "1",
+   "changes": {
+    ".status": {
+     "before": "200",
+     "after": "401"
+    },
+    ".body.dados.email": {
+     "before": "\"admin@loja.com\""
+    },
+    ".body.dados.id": {
+     "before": "1"
+    },
+    ".body.dados.nome": {
+     "before": "\"Admin\""
+    },
+    ".body.dados.tipo": {
+     "before": "\"admin\""
+    },
+    ".body.mensagem": {
+     "before": "\"Login OK\""
+    },
+    ".body.sucesso": {
+     "before": "true",
+     "after": "false"
+    },
+    ".body.erro": {
+     "after": "\"Email ou senha inválidos\""
+    }
+   }
+  },
+  "login: no body": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.\"",
+     "after": "\"Dados inválidos\""
+    }
+   }
+  },
+  "orders: same product twice beyond stock": {
+   "finding": "8",
+   "changes": {
+    ".status": {
+     "before": "201",
+     "after": "400"
+    },
+    ".body.dados.pedido_id": {
+     "before": "4"
+    },
+    ".body.dados.total": {
+     "before": "12999.0"
+    },
+    ".body.mensagem": {
+     "before": "\"Pedido criado com sucesso\""
+    },
+    ".body.sucesso": {
+     "before": "true",
+     "after": "false"
+    },
+    ".body.erro": {
+     "after": "\"Estoque insuficiente para Cadeira Gamer\""
+    }
+   }
+  },
+  "orders: product stock after orders": {
+   "finding": "8",
+   "changes": {
+    ".body.dados.estoque": {
+     "before": "-2",
+     "after": "8"
+    }
+   }
+  },
+  "orders: item without quantity": {
+   "finding": "13",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".body.erro": {
+     "before": "\"'quantidade'\"",
+     "after": "\"quantidade inválida\""
+    }
+   }
+  },
+  "orders: by user": {
+   "finding": "8",
+   "changes": {
+    ".body.dados[1].criado_em": {
+     "before": "\"<timestamp>\""
+    },
+    ".body.dados[1].id": {
+     "before": "4"
+    },
+    ".body.dados[1].itens[0].preco_unitario": {
+     "before": "1299.9"
+    },
+    ".body.dados[1].itens[0].produto_id": {
+     "before": "6"
+    },
+    ".body.dados[1].itens[0].produto_nome": {
+     "before": "\"Cadeira Gamer\""
+    },
+    ".body.dados[1].itens[0].quantidade": {
+     "before": "5"
+    },
+    ".body.dados[1].itens[1].preco_unitario": {
+     "before": "1299.9"
+    },
+    ".body.dados[1].itens[1].produto_id": {
+     "before": "6"
+    },
+    ".body.dados[1].itens[1].produto_nome": {
+     "before": "\"Cadeira Gamer\""
+    },
+    ".body.dados[1].itens[1].quantidade": {
+     "before": "5"
+    },
+    ".body.dados[1].status": {
+     "before": "\"pendente\""
+    },
+    ".body.dados[1].total": {
+     "before": "12999.0"
+    },
+    ".body.dados[1].usuario_id": {
+     "before": "2"
+    }
+   }
+  },
+  "orders: list": {
+   "finding": "8",
+   "changes": {
+    ".body.dados[3].criado_em": {
+     "before": "\"<timestamp>\""
+    },
+    ".body.dados[3].id": {
+     "before": "4"
+    },
+    ".body.dados[3].itens[0].preco_unitario": {
+     "before": "1299.9"
+    },
+    ".body.dados[3].itens[0].produto_id": {
+     "before": "6"
+    },
+    ".body.dados[3].itens[0].produto_nome": {
+     "before": "\"Cadeira Gamer\""
+    },
+    ".body.dados[3].itens[0].quantidade": {
+     "before": "5"
+    },
+    ".body.dados[3].itens[1].preco_unitario": {
+     "before": "1299.9"
+    },
+    ".body.dados[3].itens[1].produto_id": {
+     "before": "6"
+    },
+    ".body.dados[3].itens[1].produto_nome": {
+     "before": "\"Cadeira Gamer\""
+    },
+    ".body.dados[3].itens[1].quantidade": {
+     "before": "5"
+    },
+    ".body.dados[3].status": {
+     "before": "\"pendente\""
+    },
+    ".body.dados[3].total": {
+     "before": "12999.0"
+    },
+    ".body.dados[3].usuario_id": {
+     "before": "2"
+    }
+   }
+  },
+  "reports: sales": {
+   "finding": "8",
+   "changes": {
+    ".body.dados.desconto_aplicavel": {
+     "before": "2729.87",
+     "after": "1429.97"
+    },
+    ".body.dados.faturamento_bruto": {
+     "before": "27298.68",
+     "after": "14299.68"
+    },
+    ".body.dados.faturamento_liquido": {
+     "before": "24568.81",
+     "after": "12869.71"
+    },
+    ".body.dados.pedidos_pendentes": {
+     "before": "2",
+     "after": "1"
+    },
+    ".body.dados.ticket_medio": {
+     "before": "6824.67",
+     "after": "4766.56"
+    },
+    ".body.dados.total_pedidos": {
+     "before": "4",
+     "after": "3"
+    }
+   }
+  },
+  "health: counts after changes": {
+   "finding": "1, 4, 8",
+   "changes": {
+    ".body.counts.pedidos": {
+     "before": "4",
+     "after": "3"
+    },
+    ".body.counts.produtos": {
+     "before": "10",
+     "after": "11"
+    },
+    ".body.debug": {
+     "before": "true",
+     "after": "false"
+    },
+    ".body.secret_key": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  }
+ },
+ "ecommerce-api-legacy": {
+  "checkout: malformed json": {
+   "finding": "11",
+   "changes": {
+    ".body": {
+     "before": "\"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>Error</title>\\n</head>\\n<body>\\n<pre>SyntaxError: Expected property name or &#39;}&#39; in JSON at position 1 (line 1 column 2)<stack trace></pre>\\n</body>\\n</html>\\n\"",
+     "after": "\"Bad Request\""
+    }
+   }
+  }
+ },
+ "task-manager-api": {
+  "tasks: search invalid priority": {
+   "finding": "11",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".type": {
+     "before": "\"text/html\"",
+     "after": "\"application/json\""
+    },
+    ".body": {
+     "before": "\"<!doctype html>\\n<html lang=en>\\n<title>500 Internal Server Error</title>\\n<h1>Internal Server Error</h1>\\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\\n\""
+    },
+    ".body.error": {
+     "after": "\"priority inválido\""
+    }
+   }
+  },
+  "tasks: create text priority": {
+   "finding": "11",
+   "changes": {
+    ".status": {
+     "before": "500",
+     "after": "400"
+    },
+    ".type": {
+     "before": "\"text/html\"",
+     "after": "\"application/json\""
+    },
+    ".body": {
+     "before": "\"<!doctype html>\\n<html lang=en>\\n<title>500 Internal Server Error</title>\\n<h1>Internal Server Error</h1>\\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\\n\""
+    },
+    ".body.error": {
+     "after": "\"priority inválido\""
+    }
+   }
+  },
+  "users: get": {
+   "finding": "3",
+   "changes": {
+    ".body.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "users: create": {
+   "finding": "3",
+   "changes": {
+    ".body.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "users: update": {
+   "finding": "3",
+   "changes": {
+    ".body.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "login: seeded user": {
+   "finding": "3, 8",
+   "changes": {
+    ".body.token": {
+     "before": "\"fake-jwt-token-1\"",
+     "after": "\"<redacted str>\""
+    },
+    ".body.user.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "login: updated password": {
+   "finding": "3, 8",
+   "changes": {
+    ".body.token": {
+     "before": "\"fake-jwt-token-4\"",
+     "after": "\"<redacted str>\""
+    },
+    ".body.user.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  },
+  "users: deactivate": {
+   "finding": "3",
+   "changes": {
+    ".body.password": {
+     "before": "\"<redacted str>\""
+    }
+   }
+  }
+ }
+}
